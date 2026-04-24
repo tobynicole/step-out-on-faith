@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Step Out On Faith — Toby Nicole</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --gold: #C9A84C;
+    --gold-light: #e8c96a;
+    --cream: #f5f0e8;
+    --text: #d4cfc4;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–text);
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+line-height: 1.8;
+max-width: 680px;
+margin: 0 auto;
+}
+
+/* ── COVER ── */
+.cover {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 60px 40px;
+position: relative;
+background: linear-gradient(180deg, #0d0d0d 0%, #080808 60%, #0a0805 100%);
+border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+.cover::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.06) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.vol-badge {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: var(–gold);
+border: 1px solid rgba(201,168,76,0.4);
+padding: 6px 18px;
+margin-bottom: 48px;
+text-transform: uppercase;
+}
+
+.cover-number {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.5em;
+color: rgba(201,168,76,0.5);
+margin-bottom: 20px;
+text-transform: uppercase;
+}
+
+.cover-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(52px, 12vw, 78px);
+font-weight: 300;
+line-height: 0.95;
+text-align: center;
+margin-bottom: 8px;
+}
+
+.cover-title em {
+font-style: italic;
+color: var(–gold);
+display: block;
+}
+
+.cover-title strong {
+font-weight: 600;
+color: var(–cream);
+display: block;
+}
+
+.cover-subtitle {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 12px;
+letter-spacing: 0.3em;
+color: rgba(213,208,196,0.6);
+text-transform: uppercase;
+margin-top: 20px;
+text-align: center;
+}
+
+.cover-divider {
+width: 40px;
+height: 1px;
+background: var(–gold);
+margin: 32px auto;
+opacity: 0.6;
+}
+
+.cover-diamond {
+color: var(–gold);
+font-size: 10px;
+margin: 0 8px;
+opacity: 0.6;
+}
+
+.cover-author {
+font-family: ‘Cormorant Garamond’, serif;
+font-style: italic;
+font-size: 22px;
+color: var(–gold);
+margin-bottom: 12px;
+}
+
+.cover-imprint {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 10px;
+letter-spacing: 0.25em;
+color: rgba(213,208,196,0.35);
+text-align: center;
+text-transform: uppercase;
+line-height: 1.6;
+}
+
+.cover-quote {
+margin-top: 48px;
+padding: 24px 28px;
+border-left: 2px solid var(–gold);
+font-style: italic;
+font-size: 16px;
+color: rgba(213,208,196,0.75);
+line-height: 1.7;
+max-width: 520px;
+}
+
+.scroll-hint {
+margin-top: 48px;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: rgba(201,168,76,0.4);
+text-transform: uppercase;
+animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 0.4; }
+50% { opacity: 0.8; }
+}
+
+/* ── NAV / PROGRESS ── */
+.reading-bar {
+position: fixed;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: rgba(201,168,76,0.15);
+z-index: 100;
+}
+
+.reading-progress {
+height: 100%;
+background: var(–gold);
+width: 0%;
+transition: width 0.1s;
+}
+
+/* ── DISCLAIMER ── */
+.disclaimer-page {
+padding: 80px 40px;
+border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.section-label {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 10px;
+letter-spacing: 0.4em;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 32px;
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.section-label::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: rgba(201,168,76,0.25);
+}
+
+.disclaimer-text {
+font-size: 14px;
+color: rgba(213,208,196,0.55);
+line-height: 1.9;
+font-style: italic;
+}
+
+/* ── TABLE OF CONTENTS ── */
+.toc-page {
+padding: 80px 40px;
+border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.toc-title {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.4em;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 48px;
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.toc-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: rgba(201,168,76,0.25);
+}
+
+.toc-item {
+display: flex;
+align-items: baseline;
+gap: 16px;
+padding: 20px 0;
+border-bottom: 1px solid rgba(213,208,196,0.07);
+cursor: pointer;
+transition: all 0.2s;
+text-decoration: none;
+}
+
+.toc-item:hover .toc-chapter-title { color: var(–gold); }
+
+.toc-num {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 12px;
+color: rgba(201,168,76,0.5);
+font-style: italic;
+min-width: 24px;
+}
+
+.toc-chapter-title {
+font-size: 20px;
+font-weight: 400;
+color: var(–cream);
+flex: 1;
+transition: color 0.2s;
+}
+
+.toc-tag {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 10px;
+letter-spacing: 0.2em;
+color: rgba(201,168,76,0.45);
+text-transform: uppercase;
+text-align: right;
+}
+
+/* ── CHAPTERS ── */
+.chapter {
+padding: 80px 40px;
+border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+
+.chapter-eyebrow {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 10px;
+letter-spacing: 0.4em;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 12px;
+opacity: 0.7;
+}
+
+.chapter-number {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: rgba(201,168,76,0.4);
+margin-bottom: 16px;
+font-style: italic;
+}
+
+.chapter-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(32px, 7vw, 48px);
+font-weight: 300;
+color: var(–cream);
+line-height: 1.1;
+margin-bottom: 12px;
+}
+
+.chapter-title em {
+font-style: italic;
+color: var(–gold);
+}
+
+.chapter-tag {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 10px;
+letter-spacing: 0.3em;
+color: rgba(201,168,76,0.45);
+text-transform: uppercase;
+margin-bottom: 40px;
+}
+
+.chapter-divider {
+width: 48px;
+height: 1px;
+background: var(–gold);
+margin-bottom: 40px;
+opacity: 0.4;
+}
+
+.chapter p {
+font-size: 18px;
+color: rgba(213,208,196,0.85);
+line-height: 1.85;
+margin-bottom: 24px;
+}
+
+.chapter p:first-of-type::first-letter {
+font-size: 72px;
+font-family: ‘Cormorant Garamond’, serif;
+font-weight: 300;
+color: var(–gold);
+float: left;
+line-height: 0.75;
+margin-right: 8px;
+margin-top: 8px;
+}
+
+.pull-quote {
+margin: 40px 0;
+padding: 28px 32px;
+border-left: 2px solid var(–gold);
+font-style: italic;
+font-size: 20px;
+color: var(–cream);
+line-height: 1.6;
+background: rgba(201,168,76,0.04);
+}
+
+.callout-box {
+margin: 40px 0;
+padding: 28px 32px;
+border: 1px solid rgba(201,168,76,0.2);
+background: rgba(201,168,76,0.03);
+}
+
+.callout-box h4 {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 12px;
+letter-spacing: 0.3em;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+.callout-box p {
+font-size: 16px;
+margin-bottom: 0;
+}
+
+.callout-box ul {
+list-style: none;
+padding: 0;
+}
+
+.callout-box ul li {
+font-size: 16px;
+color: rgba(213,208,196,0.8);
+padding: 6px 0;
+padding-left: 20px;
+position: relative;
+border-bottom: none;
+margin-bottom: 0;
+}
+
+.callout-box ul li::before {
+content: ‘◆’;
+position: absolute;
+left: 0;
+color: var(–gold);
+font-size: 7px;
+top: 12px;
+}
+
+strong.highlight {
+color: var(–gold);
+font-weight: 600;
+}
+
+/* ── FOOTER ── */
+.ebook-footer {
+padding: 60px 40px;
+text-align: center;
+border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+.footer-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+letter-spacing: 0.08em;
+color: var(–gold);
+margin-bottom: 8px;
+}
+
+.footer-sub {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: rgba(201,168,76,0.4);
+text-transform: uppercase;
+margin-bottom: 32px;
+}
+
+.footer-disclaimer {
+font-size: 13px;
+color: rgba(213,208,196,0.3);
+line-height: 1.7;
+font-style: italic;
+max-width: 480px;
+margin: 0 auto;
+}
+
+/* ── BACK TO TOP ── */
+.back-top {
+display: block;
+text-align: center;
+margin: 40px auto 0;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 11px;
+letter-spacing: 0.3em;
+color: rgba(201,168,76,0.5);
+text-transform: uppercase;
+cursor: pointer;
+text-decoration: none;
+transition: color 0.2s;
+}
+
+.back-top:hover { color: var(–gold); }
+</style>
+
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+
+<div class="reading-bar"><div class="reading-progress" id="progressBar"></div></div>
+
+<!-- ══════════ COVER ══════════ -->
+
+<section class="cover" id="top">
+  <div class="vol-badge">VOL. 02 · The Wealth Library by Toby Nicole</div>
+  <div class="cover-number">TWO</div>
+  <h1 class="cover-title">
+    <em>Step Out</em>
+    <strong>On Faith</strong>
+  </h1>
+  <p class="cover-subtitle">Your Beginner's Guide to Crypto</p>
+  <div class="cover-divider"></div>
+  <p class="cover-author">Toby Nicole</p>
+  <p class="cover-imprint">I Am Press™ · An Imprint of I Am My Own Asset® LLC</p>
+  <blockquote class="cover-quote">
+    "People laughed at the internet too. They said it was a fad. They said it was too risky. The ones who stepped out on faith anyway? They built generational wealth. Crypto is that moment — right now — happening again. And this time, you're not going to miss it."
+  </blockquote>
+  <span class="scroll-hint">↓ Begin Reading</span>
+</section>
+
+<!-- ══════════ DISCLAIMER ══════════ -->
+
+<section class="disclaimer-page">
+  <div class="section-label">Notice</div>
+  <p class="disclaimer-text">
+    This book is for educational and informational purposes only. Nothing in these pages constitutes financial, investment, legal, or tax advice. The author is sharing information and perspective — not a financial plan. Always do your own research and consult a licensed financial professional before making any investment decisions. Specific tokens and projects mentioned are not buy recommendations.
+  </p>
+</section>
+
+<!-- ══════════ TABLE OF CONTENTS ══════════ -->
+
+<section class="toc-page" id="toc">
+  <div class="toc-title">Table of Contents</div>
+
+  <a class="toc-item" href="#ch1">
+    <span class="toc-num">01</span>
+    <span class="toc-chapter-title">The Early Internet Moment</span>
+    <span class="toc-tag">The Opportunity</span>
+  </a>
+  <a class="toc-item" href="#ch2">
+    <span class="toc-num">02</span>
+    <span class="toc-chapter-title">What Is Crypto, Really</span>
+    <span class="toc-tag">Plain English</span>
+  </a>
+  <a class="toc-item" href="#ch3">
+    <span class="toc-num">03</span>
+    <span class="toc-chapter-title">Why People Are Scared</span>
+    <span class="toc-tag">Validation</span>
+  </a>
+  <a class="toc-item" href="#ch4">
+    <span class="toc-num">04</span>
+    <span class="toc-chapter-title">They Called It a Scam — And Then Built on the Blockchain Anyway</span>
+    <span class="toc-tag">The Wake-Up</span>
+  </a>
+  <a class="toc-item" href="#ch5">
+    <span class="toc-num">05</span>
+    <span class="toc-chapter-title">The New Financial System Is Already Being Built</span>
+    <span class="toc-tag">ISO 20022</span>
+  </a>
+  <a class="toc-item" href="#ch6">
+    <span class="toc-num">06</span>
+    <span class="toc-chapter-title">How to Start With What You Have</span>
+    <span class="toc-tag">Action</span>
+  </a>
+</section>
+
+<!-- ══════════ CHAPTER 1 ══════════ -->
+
+<section class="chapter" id="ch1">
+  <div class="chapter-number">01</div>
+  <div class="chapter-eyebrow">The Opportunity</div>
+  <h2 class="chapter-title">The Early Internet<br><em>Moment</em></h2>
+  <div class="chapter-tag">Chapter One</div>
+  <div class="chapter-divider"></div>
+
+  <p>Do you remember when people said the internet was a phase? When companies were told they didn't need a website? When email was dismissed as a toy for tech people? The ones who saw what was coming — the ones who didn't wait for permission or consensus — built some of the most generational wealth this country has ever seen.</p>
+
+  <p>We are living that moment again. Right now. Except this time, it's not just websites and email. It's the entire financial system being rebuilt from the ground up.</p>
+
+  <div class="pull-quote">
+    "The people who built wealth in the early internet didn't know exactly how it would turn out. They just knew something real was happening — and they stepped out on faith."
+  </div>
+
+  <p>Crypto is not a trend. It is not a fad. It is infrastructure — the same way the internet became infrastructure. The difference is that this time, you don't have to be a tech insider to participate. You just have to be willing to learn.</p>
+
+  <p>That is what this book is for. Not to tell you what to buy. Not to predict prices. But to give you the foundation — the vocabulary, the context, the confidence — to make your own informed decisions about whether and how this belongs in your financial life.</p>
+
+  <div class="callout-box">
+    <h4>What This Book Will Do For You</h4>
+    <ul>
+      <li>Break down crypto in plain, honest language</li>
+      <li>Help you understand why this moment matters</li>
+      <li>Show you what the new financial system actually looks like</li>
+      <li>Give you a starting point — no matter how small</li>
+    </ul>
+  </div>
+
+  <p>You don't need thousands of dollars. You don't need a finance degree. You need a willingness to step out on faith — backed by knowledge. That combination is exactly what this book was written to give you.</p>
+</section>
+
+<!-- ══════════ CHAPTER 2 ══════════ -->
+
+<section class="chapter" id="ch2">
+  <div class="chapter-number">02</div>
+  <div class="chapter-eyebrow">Plain English</div>
+  <h2 class="chapter-title">What Is Crypto,<br><em>Really</em></h2>
+  <div class="chapter-tag">Chapter Two</div>
+  <div class="chapter-divider"></div>
+
+  <p>Let's strip away all the jargon. Cryptocurrency is digital money — money that exists on a network of computers rather than in a physical form or controlled by a single bank or government. The technology that makes it work is called the blockchain.</p>
+
+  <p>Think of a blockchain as a public ledger — a record book that thousands of computers around the world keep simultaneously. Every transaction is recorded. Every entry is permanent. No single person, company, or government controls it.</p>
+
+  <div class="callout-box">
+    <h4>The Key Terms You Need</h4>
+    <ul>
+      <li><strong>Blockchain</strong> — A digital record book shared across thousands of computers worldwide</li>
+      <li><strong>Cryptocurrency</strong> — Digital currency that uses blockchain technology</li>
+      <li><strong>Wallet</strong> — A digital address where your crypto is stored</li>
+      <li><strong>Token</strong> — A unit of value on a specific blockchain network</li>
+      <li><strong>Exchange</strong> — A platform where you buy, sell, and trade crypto</li>
+    </ul>
+  </div>
+
+  <p>Here is why this matters: the current financial system — the one with wire transfers that take three to five business days, with high fees, with banks that close at 5pm — was built on technology from the 1970s. Blockchain technology can move value across the globe in seconds, at a fraction of the cost, twenty-four hours a day.</p>
+
+  <div class="pull-quote">
+    "Blockchain isn't replacing money. It's upgrading the pipes that money travels through — and making those pipes available to everyone."
+  </div>
+
+  <p>This is not theoretical. Banks, governments, and global financial institutions are actively building on this technology right now. The question is not whether blockchain will change finance. The question is whether you will be positioned when it does.</p>
+</section>
+
+<!-- ══════════ CHAPTER 3 ══════════ -->
+
+<section class="chapter" id="ch3">
+  <div class="chapter-number">03</div>
+  <div class="chapter-eyebrow">Validation</div>
+  <h2 class="chapter-title">Why People<br><em>Are Scared</em></h2>
+  <div class="chapter-tag">Chapter Three</div>
+  <div class="chapter-divider"></div>
+
+  <p>Let's be honest. The fear is real, and it makes sense. You have probably seen the headlines — the crashes, the scams, the people who lost everything. That is not made up. Those things happened. And if that is all you have seen of this space, of course you are scared.</p>
+
+  <p>But here is what the headlines leave out: every major financial innovation has gone through this. The stock market crashed in 1929. Real estate collapsed in 2008. Those events didn't make stocks or real estate disappear — they matured, they evolved, they became the cornerstones of generational wealth for people who stayed educated and stayed in.</p>
+
+  <div class="pull-quote">
+    "Fear without knowledge is just paralysis. Fear plus knowledge becomes discernment — and discernment is how you protect yourself."
+  </div>
+
+  <div class="callout-box">
+    <h4>The Real Risks — And How to Manage Them</h4>
+    <ul>
+      <li><strong>Volatility</strong> — Only invest what you can afford to hold through ups and downs</li>
+      <li><strong>Scams</strong> — If someone promises guaranteed returns, walk away. Every time.</li>
+      <li><strong>Emotional decisions</strong> — Build a strategy and stick to it</li>
+      <li><strong>Overexposure</strong> — Diversify. Crypto is one tool, not the only tool</li>
+    </ul>
+  </div>
+
+  <p>This book is not here to tell you that crypto is risk-free. Nothing in investing is. What it is here to tell you is that the risks can be understood, managed, and put in proper context — and that the risk of staying completely on the sidelines while the financial world transforms around you is also a risk worth taking seriously.</p>
+</section>
+
+<!-- ══════════ CHAPTER 4 ══════════ -->
+
+<section class="chapter" id="ch4">
+  <div class="chapter-number">04</div>
+  <div class="chapter-eyebrow">The Wake-Up</div>
+  <h2 class="chapter-title">They Called It a Scam —<br><em>And Then Built on the<br>Blockchain Anyway</em></h2>
+  <div class="chapter-tag">Chapter Four</div>
+  <div class="chapter-divider"></div>
+
+  <p>While regular people were being warned away from crypto, some of the largest financial institutions in the world were quietly building on blockchain technology. JPMorgan. Goldman Sachs. Visa. Mastercard. The Bank of England. The Federal Reserve. The International Monetary Fund.</p>
+
+  <p>Let that sit with you.</p>
+
+  <p>The same institutions that publicly dismissed crypto as speculative, dangerous, or outright fraudulent were filing blockchain patents, launching digital asset divisions, and piloting cross-border payment systems built on the very technology they said you shouldn't touch.</p>
+
+  <div class="pull-quote">
+    "They told you it was a scam. They didn't tell you they were building with it."
+  </div>
+
+  <p>This is not a conspiracy. This is documented, public information. And it tells you something important: the technology itself was never the problem. The problem — for institutions — was that blockchain, in its original form, puts power back in the hands of individuals. Decentralized, permissionless, borderless. That is a threat to anyone whose business model depends on being the middleman.</p>
+
+  <p>What we are seeing now is the integration — the point where institutions adopt blockchain technology within regulated frameworks. That integration is already happening through a global financial messaging standard called ISO 20022. And the tokens being built to operate within that standard are the ones positioned for what comes next.</p>
+</section>
+
+<!-- ══════════ CHAPTER 5 ══════════ -->
+
+<section class="chapter" id="ch5">
+  <div class="chapter-number">05</div>
+  <div class="chapter-eyebrow">ISO 20022</div>
+  <h2 class="chapter-title">The New Financial System<br><em>Is Already Being Built</em></h2>
+  <div class="chapter-tag">Chapter Five</div>
+  <div class="chapter-divider"></div>
+
+  <p>ISO 20022 is a global messaging standard for financial transactions. Think of it as a universal language that banks, payment systems, and financial institutions around the world are adopting so that money can move faster, more accurately, and with richer data attached to every transaction.</p>
+
+  <p>The transition to ISO 20022 is not optional. Major central banks and financial networks worldwide — SWIFT, the Federal Reserve, the Bank of England — are in the process of migrating to this standard. It is the backbone of the next generation of global finance.</p>
+
+  <div class="callout-box">
+    <h4>ISO 20022-Compatible Technologies</h4>
+    <ul>
+      <li><strong>XRP (Ripple)</strong> — Designed for fast, low-cost cross-border payments between financial institutions</li>
+      <li><strong>XLM (Stellar)</strong> — Built for financial inclusion, moving value for individuals and institutions globally</li>
+      <li><strong>XDC (XinFin)</strong> — Focused on trade finance and real-world asset tokenization</li>
+    </ul>
+  </div>
+
+  <p>These tokens are not speculative bets on a future that might happen. They are technologies being actively integrated into the financial infrastructure being built right now. That does not mean their prices will go up in a straight line. It means the use case is real, the adoption is happening, and the foundation is being laid.</p>
+
+  <div class="pull-quote">
+    "ISO 20022 is not a crypto story. It is a financial infrastructure story — and certain digital assets are being built to operate inside it."
+  </div>
+
+  <p>Understanding this context is what separates informed participation from gambling. When you know what the technology does, who is building with it, and why the standard matters, you can make decisions grounded in fundamentals rather than fear or hype.</p>
+
+  <p><em>This is educational information only and is not a recommendation to purchase any specific token. Always do your own research.</em></p>
+</section>
+
+<!-- ══════════ CHAPTER 6 ══════════ -->
+
+<section class="chapter" id="ch6">
+  <div class="chapter-number">06</div>
+  <div class="chapter-eyebrow">Action</div>
+  <h2 class="chapter-title">How to Start<br><em>With What You Have</em></h2>
+  <div class="chapter-tag">Chapter Six</div>
+  <div class="chapter-divider"></div>
+
+  <p>You do not need to wait until you have more money, more time, or more certainty. The people who built wealth from early internet companies did not wait for certainty. They started — imperfectly, with what they had — and they learned as they went.</p>
+
+  <p>Starting in crypto does not mean putting your rent money into a token. It means beginning to educate yourself consistently, choosing a reputable exchange, and making your first small, intentional purchase when you are ready.</p>
+
+  <div class="callout-box">
+    <h4>Your Starting Framework</h4>
+    <ul>
+      <li><strong>Step 1: Learn before you buy.</strong> Understand what you are purchasing and why</li>
+      <li><strong>Step 2: Choose a reputable exchange.</strong> Look for regulated platforms with strong security records</li>
+      <li><strong>Step 3: Start small.</strong> Even $25 or $50 gives you skin in the game and accelerates your learning</li>
+      <li><strong>Step 4: Dollar-cost average.</strong> Invest a fixed amount on a regular schedule, regardless of price</li>
+      <li><strong>Step 5: Secure your assets.</strong> Learn the difference between exchange wallets and self-custody</li>
+      <li><strong>Step 6: Keep learning.</strong> The landscape evolves. Your education has to evolve with it</li>
+    </ul>
+  </div>
+
+  <p>Dollar-cost averaging — investing a fixed amount at regular intervals — is one of the most powerful tools available to the everyday investor. It removes the pressure of timing the market perfectly. It builds a position over time. And it creates discipline.</p>
+
+  <div class="pull-quote">
+    "You don't have to be rich to start. You have to start to get rich. The two are not the same thing, and the order matters."
+  </div>
+
+  <p>Your wealth does not begin with a windfall. It begins with a decision — the decision to take your financial future seriously, to learn what others won't, and to step out on faith toward a future you are building on purpose.</p>
+
+  <p>That decision starts here. It starts now. And it starts with you.</p>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+
+<footer class="ebook-footer">
+  <div class="footer-logo">I Am My Own Asset®</div>
+  <div class="footer-sub">I Am Press™ · The Wealth Library by Toby Nicole</div>
+  <p class="footer-disclaimer">
+    This publication is for educational purposes only and does not constitute financial, investment, legal, or tax advice. The author is sharing information and perspective. Always conduct your own research and consult a licensed financial professional before making investment decisions. Not financial advice.
+  </p>
+  <a class="back-top" href="#top">↑ Back to Top</a>
+</footer>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+</script>
+
+</body>
+</html>
